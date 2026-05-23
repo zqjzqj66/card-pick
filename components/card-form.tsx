@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
@@ -9,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
+import { TagManager } from "@/components/tag-manager";
 
 interface CardFormProps {
   defaultValues?: Partial<CardFormData>;
@@ -48,8 +50,14 @@ export function CardForm({
     defaultValues: defaultFormValues,
   });
 
+  const [tags, setTags] = useState<string[]>(defaultValues?.tags ?? []);
+
+  function handleFormSubmit(data: CardFormData) {
+    return onSubmit({ ...data, tags });
+  }
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+    <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-6">
       {/* 基础信息 */}
       <section className="space-y-4">
         <h3 className="text-sm font-semibold text-muted-foreground">
@@ -175,6 +183,18 @@ export function CardForm({
               {errors.website.message}
             </p>
           )}
+        </div>
+      </section>
+
+      <Separator />
+
+      {/* 标签 */}
+      <section className="space-y-4">
+        <h3 className="text-sm font-semibold text-muted-foreground">标签</h3>
+
+        <div className="space-y-1.5">
+          <Label>添加标签</Label>
+          <TagManager tags={tags} onChange={setTags} />
         </div>
       </section>
 
