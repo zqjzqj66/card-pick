@@ -5,6 +5,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "拾片 - 名片管理",
   description: "轻松管理您的名片",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "拾片",
+  },
 };
 
 export default function RootLayout({
